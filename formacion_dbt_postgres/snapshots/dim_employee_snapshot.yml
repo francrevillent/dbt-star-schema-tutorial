@@ -1,0 +1,31 @@
+version: 2
+
+snapshots:
+  - name: dim_employee_snapshot
+    description: Snapshot de empleados (SCD2) para auditoría y control de cambios.
+    columns:
+      - name: sk_employee
+        description: "Clave subrogada del empleado."
+        tests:
+          - not_null
+          - unique
+      - name: employee_id
+        description: "{{ doc('employee_employee_id') }}"
+        tests:
+          - not_null
+      - name: last_name
+        description: "{{ doc('employee_last_name') }}"
+      - name: first_name
+        description: "{{ doc('employee_first_name') }}"
+      - name: title
+        description: "{{ doc('employee_title') }}"
+      - name: reports_to
+        description: "{{ doc('employee_reports_to') }}"
+      - name: address
+        description: "{{ doc('employee_address') }}"
+      - name: phone
+        description: "{{ doc('employee_phone') }}"
+      - name: fax
+        description: "{{ doc('employee_fax') }}"
+      - name: email
+        description: "{{ doc('employee_email') }}"

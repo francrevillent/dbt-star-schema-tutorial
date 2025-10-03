@@ -1,0 +1,13 @@
+models:
+  - name: base_bronze_genre
+    description: The base_bronze_genre model serves as a foundational layer for the genre data, pulling all columns from the source table located in the BRONZE schema of the postgres database. It includes information about genres, such as their unique identifiers and names.
+    columns:
+      - name: genre_id
+        description: "{{ doc('genre_genre_id') }}"
+        data_type: integer
+        tests:
+          - not_null
+          - unique
+      - name: name
+        description: "{{ doc('genre_name') }}"
+        data_type: character varying

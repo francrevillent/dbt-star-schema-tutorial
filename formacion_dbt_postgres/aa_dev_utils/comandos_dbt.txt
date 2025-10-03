@@ -1,0 +1,74 @@
+
+
+# Cada vez que se abre el proyecto. Ejecutar 
+.\.venv\Scripts\activate
+cd formacion_db_postgres 
+$env:DBT_PROFILES_DIR = (Get-Location)
+
+##Comando para crear el fichero de sources 
+dbt run-operation generate_source --args '{"schema_name": "BRONZE"}'
+
+
+## Siempre que haya problemas o errores o quieras hacer limpieza del proyecto, ejecuta 
+dbt clean
+dbt deps 
+dbt compile 
+
+
+## Comandos DBT 
+-- Creacion definiendo donde quieres que se guarde el profile
+# PowerShell
+cd "path"
+$env:DBT_PROFILES_DIR = (Get-Location)
+dbt init
+
+dbt debug --config-dir	# Para saber donde se encuentra el fichero profiles.yml
+
+# Bash
+cd "path"
+export DBT_PROFILES_DIR=$(pwd)
+dbt init
+
+
+-- Ejecutar el proyecto con el profile almacenado en la misma carpeta
+Puedo cambiar la variable de entorno de dbt y luego hacer
+export DBT_PROFILES_DIR=(Get-Location)
+dbt run 
+
+o puedo ejecutar dbt sin modificar variable de entorno y usar el --profiles-dir .
+dbt run --profiles-dir .
+
+dbt debug # para comprobar que hay acceso con las bbdd
+
+dbt clean 
+dbt deps 
+
+
+dbt run-operation macro_generar_tabla_base --args '{"source_name": "thelook_ecommerce", "table_name": "orders"}'
+- Para crear un modelo con comando
+dbt run-operation generate_model_yaml --args '{model_names": ["stg_ecommerce__orders]}'
+
+
+dbt freshness # esto sirve para comprobar si se han insertado registros y comprueba en base a un campo del tipo fecha, cuanto tiempo ha pasado. Si pasa mas de X, entonces muestra error o warning
+
+dbt snapshot # sirve para actualizar las vistas snapshot, son las tablas como por ejemplo las de configuracion (maestros de mapeos). Se comprueba si ha habido cambios y se actualiza 
+
+dbt build es un todo:
+	dbt seed 
+	dbt snapshot
+	dbt run 
+	dbt test 
+
+# formas de ejecutar un modelo 
+dbt run -s pedido #solo ejecuta el modelo pedido, ni hijos ni padres ni nada 
+dbt run -s @pedido # ejecuta todos los modelos relacionados, padres e hijos 
+dbt run -s +pedido # ejecuta los padres y abuelos hasta el modelo. Hijos no 
+dbt run -s pedido+ # ejecuta el modelo pedido y todos sus hijos y nietos 
+
+
+dbt test -s path:models/staging # para ejecutar los tests dentro de esta carpeta 
+
+dbt run -s +pedidos --empty ## Esto lo que hace es ejecutar todos los create table sin rellenar de datos. Las selects no se ejecutan
+
+
+

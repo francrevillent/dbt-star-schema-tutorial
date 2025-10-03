@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: silver_dim_employee
+    description: Dimensión de empleados con jerarquía y detalles personales.
+    columns:
+      - name: employee_id
+        description: "{{ doc('employee_employee_id') }}"
+        tests:
+          - not_null
+          - unique
+      - name: last_name
+        description: "{{ doc('employee_last_name') }}"
+      - name: first_name
+        description: "{{ doc('employee_first_name') }}"
+      - name: title
+        description: "{{ doc('employee_title') }}"
+      - name: reports_to
+        description: "{{ doc('employee_reports_to') }}"
+      - name: reports_to_last_name
+        description: "Apellido del supervisor."
+      - name: reports_to_first_name
+        description: "Nombre de pila del supervisor."
+      - name: reports_to_title
+        description: "Título del supervisor."
+      - name: birth_date
+        description: "{{ doc('employee_birth_date') }}"
+      - name: hire_date
+        description: "{{ doc('employee_hire_date') }}"
+      - name: address
+        description: "{{ doc('employee_address') }}"
+      - name: city
+        description: "{{ doc('employee_city') }}"
+      - name: state
+        description: "{{ doc('employee_state') }}"
+      - name: country
+        description: "{{ doc('employee_country') }}"
+      - name: postal_code
+        description: "{{ doc('employee_postal_code') }}"
+      - name: phone
+        description: "{{ doc('employee_phone') }}"
+      - name: fax
+        description: "{{ doc('employee_fax') }}"
+      - name: email
+        description: "{{ doc('employee_email') }}"
+      - name: hierarchy_level
+        description: "Nivel jerárquico del empleado."

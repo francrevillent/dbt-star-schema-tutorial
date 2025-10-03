@@ -1,0 +1,12 @@
+formacion_dbt_postgres:
+  outputs:
+    dev:
+      dbname: postgres
+      host: localhost
+      pass: fran
+      port: 5432
+      schema: DBT_FORMACION
+      threads: 24
+      type: postgres
+      user: postgres
+  target: dev

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_customer_short
+    description: Dimensión de clientes GOLD (versión corta, SCD2).
+    columns:
+      - name: sk_customer
+        description: "Clave subrogada del cliente."
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "{{ doc('customer_customer_id') }}"
+        tests:
+          - not_null
+      - name: valid_from
+        description: "Fecha de inicio de validez del registro."
+      - name: valid_to
+        description: "Fecha de fin de validez del registro."
+      - name: is_current
+        description: "Indica si el registro es el actual (true/false)."
+      - name: first_name
+        description: "{{ doc('customer_first_name') }}"
+      - name: last_name
+        description: "{{ doc('customer_last_name') }}"
+      - name: email
+        description: "{{ doc('customer_email') }}"

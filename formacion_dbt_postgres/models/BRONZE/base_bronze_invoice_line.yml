@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: base_bronze_invoice_line
+    description: The base_bronze_invoice_line model represents the raw data extracted from the 'invoice_line' table in the BRONZE schema of the PostgreSQL database. It contains detailed information about individual invoice line items, including their IDs, associated invoice IDs, track IDs, unit prices, and quantities. This model serves as the foundational layer for further transformations and analyses in the data pipeline.
+    columns:
+      - name: invoice_line_id
+        description: "{{ doc('invoice_line_invoice_line_id') }}"
+        tests:
+          - not_null
+          - unique
+      - name: invoice_id
+        description: "{{ doc('invoice_line_invoice_id') }}"
+      - name: track_id
+        description: "{{ doc('invoice_line_track_id') }}"
+      - name: unit_price
+        description: "{{ doc('invoice_line_unit_price') }}"
+      - name: quantity
+        description: "{{ doc('invoice_line_quantity') }}"

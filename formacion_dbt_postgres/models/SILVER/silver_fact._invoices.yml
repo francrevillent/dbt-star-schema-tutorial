@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: silver_fact._invoices
+    description: Hechos de facturación, combinando cabecera y líneas de factura.
+    columns:
+      - name: invoice_id
+        description: "{{ doc('invoice_invoice_id') }}"
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "{{ doc('invoice_customer_id') }}"
+      - name: invoice_date
+        description: "{{ doc('invoice_invoice_date') }}"
+      - name: billing_address
+        description: "{{ doc('invoice_billing_address') }}"
+      - name: billing_city
+        description: "{{ doc('invoice_billing_city') }}"
+      - name: billing_country
+        description: "{{ doc('invoice_billing_country') }}"
+      - name: total
+        description: "{{ doc('invoice_total') }}"
+      - name: invoice_line_id
+        description: "{{ doc('invoice_line_invoice_line_id') }}"
+      - name: track_id
+        description: "{{ doc('invoice_line_track_id') }}"
+      - name: unit_price
+        description: "{{ doc('invoice_line_unit_price') }}"
+      - name: quantity
+        description: "{{ doc('invoice_line_quantity') }}"
+      - name: total_invoice
+        description: "Total de la factura (repetido en cada línea para cálculos proporcionales)."

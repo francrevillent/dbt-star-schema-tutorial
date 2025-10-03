@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: silver_dim_track_full
+    description: Dimensión de tracks enriquecida con información de álbum, artista, género y tipo de medio.
+    columns:
+      - name: track_id
+        description: "{{ doc('track_track_id') }}"
+        tests:
+          - not_null
+          - unique
+      - name: album_id
+        description: "{{ doc('track_album_id') }}"
+      - name: artist_id
+        description: "{{ doc('album_artist_id') }}"
+      - name: genre_id
+        description: "{{ doc('track_genre_id') }}"
+      - name: media_type_id
+        description: "{{ doc('track_media_type_id') }}"
+      - name: name
+        description: "{{ doc('track_name') }}"
+      - name: composer
+        description: "{{ doc('track_composer') }}"
+      - name: milliseconds
+        description: "{{ doc('track_milliseconds') }}"
+      - name: unit_price
+        description: "{{ doc('track_unit_price') }}"
+      - name: bytes
+        description: "{{ doc('track_bytes') }}"
+      - name: album_tittle
+        description: "Título del álbum."
+      - name: artist_name
+        description: "Nombre del artista."
+      - name: genre_name
+        description: "Nombre del género."
+      - name: media_type
+        description: "Nombre del tipo de medio."

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Dimensión de clientes GOLD (SCD2).
+    columns:
+      - name: sk_customer
+        description: "Clave subrogada del cliente."
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "{{ doc('customer_customer_id') }}"
+        tests:
+          - not_null
+      - name: valid_from
+        description: "Fecha de inicio de validez del registro."
+      - name: valid_to
+        description: "Fecha de fin de validez del registro."
+      - name: is_current
+        description: "Indica si el registro es el actual (true/false)."
+      - name: first_name
+        description: "{{ doc('customer_first_name') }}"
+      - name: last_name
+        description: "{{ doc('customer_last_name') }}"
+      - name: company
+        description: "{{ doc('customer_company') }}"
+      - name: address
+        description: "{{ doc('customer_address') }}"
+      - name: city
+        description: "{{ doc('customer_city') }}"
+      - name: state
+        description: "{{ doc('customer_state') }}"
+      - name: country
+        description: "{{ doc('customer_country') }}"
+      - name: postal_code
+        description: "{{ doc('customer_postal_code') }}"
+      - name: phone
+        description: "{{ doc('customer_phone') }}"
+      - name: fax
+        description: "{{ doc('customer_fax') }}"
+      - name: email
+        description: "{{ doc('customer_email') }}"
+      - name: support_rep_id
+        description: "{{ doc('customer_support_rep_id') }}"
+      - name: support_reports_to_id
+        description: "ID del supervisor del representante de soporte."

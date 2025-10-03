@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_track
+    description: Dimensión de tracks GOLD.
+    columns:
+      - name: sk_track
+        description: "Clave subrogada del track."
+        tests:
+          - not_null
+          - unique
+      - name: track_id
+        description: "{{ doc('track_track_id') }}"
+        tests:
+          - not_null
+      - name: album_id
+        description: "{{ doc('track_album_id') }}"
+      - name: artist_id
+        description: "{{ doc('album_artist_id') }}"
+      - name: genre_id
+        description: "{{ doc('track_genre_id') }}"
+      - name: media_type_id
+        description: "{{ doc('track_media_type_id') }}"
+      - name: name
+        description: "{{ doc('track_name') }}"
+      - name: composer
+        description: "{{ doc('track_composer') }}"
+      - name: milliseconds
+        description: "{{ doc('track_milliseconds') }}"
+      - name: unit_price
+        description: "{{ doc('track_unit_price') }}"
+      - name: bytes
+        description: "{{ doc('track_bytes') }}"

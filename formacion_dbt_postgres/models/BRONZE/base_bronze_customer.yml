@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: base_bronze_customer
+    description: Capa bronze del customer
+    columns:
+      - name: customer_id
+        data_type: integer
+        description: A unique identifier for each customer in the database.
+        tests:
+          - not_null
+          - unique
+      - name: first_name
+        data_type: character varying
+        description: The first name of the customer.
+        tests:
+          - not_null
+      - name: last_name
+        data_type: character varying
+        description: The last name of the customer, used for identification and personalization purposes.
+        tests:
+          - not_null
+      - name: company
+        data_type: character varying
+        description: The name of the company associated with the customer, if applicable.
+      - name: address
+        data_type: character varying
+        description: The street address of the customer, including house number and street name.
+      - name: city
+        data_type: character varying
+        description: The name of the city associated with the customer's address.
+      - name: state
+        data_type: character varying
+        description: The state or region associated with the customer's address.
+      - name: country
+        data_type: character varying
+      - name: postal_code
+        data_type: character varying
+      - name: phone
+        data_type: character varying
+      - name: fax
+        data_type: character varying
+      - name: email
+        data_type: character varying
+      - name: support_rep_id
+        data_type: integer

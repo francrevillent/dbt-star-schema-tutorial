@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_bronze_playlist_track
+    description: The base_bronze_playlist_track model serves as a foundational representation of the playlist-track relationship, sourced directly from the 'playlist_track' table in the BRONZE schema of the PostgreSQL database. It contains mappings between playlists and tracks, with each record uniquely identified by a playlist_id and track_id.
+    columns:
+      - name: playlist_id
+        description: A unique identifier for the playlist. This column links a playlist to its associated tracks.
+        data_type: integer
+        tests:
+          - not_null
+      - name: track_id
+        description: A unique identifier for a track in the playlist, used to reference specific songs or audio content.
+        data_type: integer
+        tests:
+          - not_null

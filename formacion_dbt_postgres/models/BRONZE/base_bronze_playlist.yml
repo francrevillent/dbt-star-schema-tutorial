@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: base_bronze_playlist
+    description: The base_bronze_playlist model serves as a foundational representation of playlist data sourced from the BRONZE schema in the PostgreSQL database. It includes essential attributes such as playlist_id and name, providing a comprehensive view of playlists for further transformations and analysis.
+    columns:
+      - name: playlist_id
+        description: A unique identifier for each playlist in the database.
+        data_type: integer
+        tests:
+          - not_null
+          - unique
+      - name: name
+        description: The name of the playlist, representing its title or identifier.
+        data_type: character varying

@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: BRONZE
+    tables:
+      - name: album
+      - name: artist
+      - name: customer
+      - name: employee
+      - name: genre
+      - name: invoice
+      - name: invoice_line
+      - name: media_type
+      - name: playlist
+      - name: playlist_track
+      - name: track

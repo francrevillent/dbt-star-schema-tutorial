@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: base_bronze_media_type
+    description: The base_bronze_media_type model serves as a foundational layer for the media type data, pulling all columns from the source table located in the BRONZE schema of the postgres database. This model provides raw data for further transformations and analysis.
+    columns:
+      - name: media_type_id
+        description: "{{ doc('media_type_media_type_id') }}"
+        tests:
+          - not_null
+          - unique
+      - name: name
+        description: "{{ doc('media_type_name') }}"

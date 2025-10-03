@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: silver_dim_time
+    description: Dimensión de tiempo generada a partir de las fechas de facturas.
+    columns:
+      - name: date
+        description: "Clave de la fecha en formato YYYYMMDD."
+        tests:
+          - not_null
+          - unique
+      - name: date_day
+        description: "Fecha en formato date."
+      - name: year
+        description: "Año."
+      - name: quarter
+        description: "Trimestre."
+      - name: month
+        description: "Mes."
+      - name: month_name
+        description: "Nombre del mes."
+      - name: week
+        description: "Semana del año."
+      - name: day
+        description: "Día del mes."
+      - name: day_of_week
+        description: "Día de la semana (número)."
+      - name: day_name
+        description: "Nombre del día de la semana."
+      - name: is_weekend
+        description: "Indicador de fin de semana (1=sí, 0=no)."

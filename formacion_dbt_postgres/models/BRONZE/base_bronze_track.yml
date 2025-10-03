@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: base_bronze_track
+    description: The base_bronze_track model represents the foundational dataset for tracks in the music database. It is sourced directly from the 'track' table in the BRONZE schema of the PostgreSQL database. This model includes essential attributes such as track ID, name, album ID, media type ID, genre ID, composer, duration in milliseconds, file size in bytes, and unit price, providing a comprehensive view of track metadata.
+    columns:
+      - name: track_id
+        description: "{{ doc('track_track_id') }}"
+        tests:
+          - not_null
+          - unique
+      - name: name
+        description: "{{ doc('track_name') }}"
+      - name: album_id
+        description: "{{ doc('track_album_id') }}"
+      - name: media_type_id
+        description: "{{ doc('track_media_type_id') }}"
+      - name: genre_id
+        description: "{{ doc('track_genre_id') }}"
+      - name: composer
+        description: "{{ doc('track_composer') }}"
+      - name: milliseconds
+        description: "{{ doc('track_milliseconds') }}"
+      - name: bytes
+        description: "{{ doc('track_bytes') }}"
+      - name: unit_price
+        description: "{{ doc('track_unit_price') }}"

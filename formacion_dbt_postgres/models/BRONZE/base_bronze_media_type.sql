@@ -1,0 +1,1 @@
+select * from {{ source('bronze', 'media_type') }}

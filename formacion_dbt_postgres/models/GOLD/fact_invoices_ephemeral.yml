@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_invoices_ephemeral
+    description: Hechos de facturación GOLD (ephemeral).
+    columns:
+      - name: sk_invoices
+        description: "Clave subrogada de la factura."
+        tests:
+          - not_null
+          - unique
+      - name: invoice_id
+        description: "{{ doc('invoice_invoice_id') }}"
+        tests:
+          - not_null
+      - name: sk_customer
+        description: "Clave subrogada del cliente."
+      - name: sk_customer_short
+        description: "Clave subrogada del cliente (versión corta)."
+      - name: sk_employee
+        description: "Clave subrogada del empleado."
+      - name: invoice_date
+        description: "{{ doc('invoice_invoice_date') }}"
+      - name: billing_address
+        description: "{{ doc('invoice_billing_address') }}"
+      - name: billing_city
+        description: "{{ doc('invoice_billing_city') }}"
+      - name: billing_country
+        description: "{{ doc('invoice_billing_country') }}"
+      - name: total
+        description: "{{ doc('invoice_total') }}"
+      - name: invoice_line_id
+        description: "{{ doc('invoice_line_invoice_line_id') }}"
+      - name: sk_track
+        description: "Clave subrogada del track."
+      - name: unit_price
+        description: "{{ doc('invoice_line_unit_price') }}"
+      - name: quantity
+        description: "{{ doc('invoice_line_quantity') }}"
+      - name: total_invoice
+        description: "Total de la factura (repetido en cada línea para cálculos proporcionales)."
+      - name: created_at
+        description: "Fecha de creación del registro."
+      - name: updated_at
+        description: "Fecha de última actualización del registro."

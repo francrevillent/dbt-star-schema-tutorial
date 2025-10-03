@@ -1,0 +1,13 @@
+models:
+  - name: base_bronze_artist
+    description: Vista bronze del artista
+    columns:
+      - name: artist_id
+        description: "{{ doc('artist_artist_id') }}"
+        data_type: integer
+        tests:
+          - not_null
+          - unique
+      - name: name
+        description: "{{ doc('artist_name') }}"
+        data_type: character varying

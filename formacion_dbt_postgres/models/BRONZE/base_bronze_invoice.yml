@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: base_bronze_invoice
+    description: The base_bronze_invoice model serves as a foundational representation of invoice data sourced from the BRONZE schema in the PostgreSQL database. It includes details such as invoice identifiers, customer information, billing details, and total amounts, providing a comprehensive view of invoice records for further transformations and analysis.
+    columns:
+      - name: invoice_id
+        description: "{{ doc('invoice_invoice_id') }}"
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "{{ doc('invoice_customer_id') }}"
+      - name: invoice_date
+        description: "{{ doc('invoice_invoice_date') }}"
+      - name: billing_address
+        description: "{{ doc('invoice_billing_address') }}"
+      - name: billing_city
+        description: "{{ doc('invoice_billing_city') }}"
+      - name: billing_state
+        description: "{{ doc('invoice_billing_state') }}"
+      - name: billing_country
+        description: "{{ doc('invoice_billing_country') }}"
+      - name: billing_postal_code
+        description: "{{ doc('invoice_billing_postal_code') }}"
+      - name: total
+        description: "{{ doc('invoice_total') }}"
