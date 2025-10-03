@@ -60,15 +60,15 @@ dbt build es un todo:
 	dbt test 
 
 # formas de ejecutar un modelo 
-dbt run -s pedido #solo ejecuta el modelo pedido, ni hijos ni padres ni nada 
-dbt run -s @pedido # ejecuta todos los modelos relacionados, padres e hijos 
-dbt run -s +pedido # ejecuta los padres y abuelos hasta el modelo. Hijos no 
-dbt run -s pedido+ # ejecuta el modelo pedido y todos sus hijos y nietos 
+dbt run -m pedido #solo ejecuta el modelo pedido, ni hijos ni padres ni nada 
+dbt run -m @pedido # ejecuta todos los modelos relacionados, padres e hijos 
+dbt run -m +pedido # ejecuta los padres y abuelos hasta el modelo. Hijos no 
+dbt run -m pedido+ # ejecuta el modelo pedido y todos sus hijos y nietos 
 
 
-dbt test -s path:models/staging # para ejecutar los tests dentro de esta carpeta 
+dbt test -m path:models/staging # para ejecutar los tests dentro de esta carpeta 
 
-dbt run -s +pedidos --empty ## Esto lo que hace es ejecutar todos los create table sin rellenar de datos. Las selects no se ejecutan
+dbt run -m +pedidos --empty ## Esto lo que hace es ejecutar todos los create table sin rellenar de datos. Las selects no se ejecutan
 
 
 
